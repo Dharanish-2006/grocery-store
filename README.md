@@ -16,6 +16,10 @@ npm run dev
 
 **Upgrading an existing database?** Re-run `node --env-file=.env.local scripts/setup-db.mjs`. It is safe to repeat: it adds the `users` table and `orders.user_id` and leaves your products and orders alone.
 
+## Design
+
+The UI follows `PRODUCT.md` (audience, tone) and `DESIGN.md` (colour, type, motion tokens). Products show a tinted icon tile by default; paste a photo link when adding a product (admin, Inventory) to show a real photo. The admin dashboard is called Counter, refreshes every 8 seconds while the tab is visible, and can play a chime for new orders.
+
 ## Deploy (free)
 
 1. Create a free project at neon.tech (pick the region closest to your customers). Copy the **pooled** connection string into `DATABASE_URL`.

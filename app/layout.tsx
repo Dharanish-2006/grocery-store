@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { GeistSerif } from "geist/font/serif/variable";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -6,12 +9,14 @@ export const metadata: Metadata = {
   description: "Order your groceries online: store pickup or delivery.",
 };
 
-// System font stack on purpose: no requests to Google Fonts (a GDPR concern in
-// the EU) and one less thing that can slow down or break the page.
+// Geist is self-hosted by the geist package: no requests to Google Fonts.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${GeistMono.variable} ${GeistSerif.variable}`}
+    >
+      <body className="min-h-[100dvh] bg-paper text-ink">{children}</body>
     </html>
   );
 }

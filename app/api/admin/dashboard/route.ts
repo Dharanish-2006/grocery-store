@@ -17,7 +17,7 @@ export async function GET() {
       ORDER BY o.created_at DESC
       LIMIT 60`,
     sql`
-      SELECT id, name, category, price_cents, unit, emoji, stock, low_stock_threshold, active
+      SELECT id, name, category, price_cents, unit, image_url, stock, low_stock_threshold, active
       FROM products ORDER BY category, name`,
     sql`
       WITH today AS (
