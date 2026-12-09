@@ -18,12 +18,12 @@ npm run dev
 
 ## Design
 
-The UI follows `PRODUCT.md` (audience, tone) and `DESIGN.md` (colour, type, motion tokens). Products show a tinted icon tile by default; admins upload real photos from the Inventory tab (click a product's thumbnail or "Add photo", or choose one in the New product form). There are no image links: photos are resized in the browser (max 900px, WebP), checked by file signature on the server, and stored in Neon in the `product_images` table. The admin dashboard is called Counter, refreshes every 8 seconds while the tab is visible, and can play a chime for new orders.
+The UI follows `PRODUCT.md` (audience, tone) and `DESIGN.md` (colour, type, motion tokens). Products show a tinted icon tile by default; admins upload real photos from the Inventory tab (click a product's thumbnail or "Add photo", or choose one in the New product form). There are no image links: photos are resized in the browser (max 900px, WebP), checked by file signature on the server, and stored in Cloudinary (see below). The admin dashboard is called Counter, refreshes every 8 seconds while the tab is visible, and can play a chime for new orders.
 
 ## Deploy (free)
 
 1. Create a free project at neon.tech (pick the region closest to your customers). Copy the **pooled** connection string into `DATABASE_URL`.
-2. Push this folder to a Git repo and import it in Vercel. Add the env vars `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET` (`openssl rand -hex 32`), and for Google sign-in `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `APP_URL` (your live address, e.g. `https://your-shop.vercel.app`, no trailing slash).
+2. Push this folder to a Git repo and import it in Vercel. Add the env vars `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET` (`openssl rand -hex 32`), and for Google sign-in `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `APP_URL` (your live address, e.g. `https://your-shop.vercel.app`, no trailing slash).
 3. Open `/admin` and sign in.
 
 ## Customer accounts and Google sign-in (OAuth 2.0)
@@ -61,3 +61,12 @@ The UI follows `PRODUCT.md` (audience, tone) and `DESIGN.md` (colour, type, moti
 ## How overselling is prevented
 
 `products.stock` has `CHECK (stock >= 0)`. Placing an order is a single SQL statement that decrements stock, inserts the order and its lines, and computes the total from database prices. If any line would take stock below zero, the whole statement fails and nothing is saved. Cancelling an order returns the stock once.
+
+## Product photos (Cloudinary)
+
+1. Create a free account at cloudinary.com.
+2. Dashboard > Settings > API Keys: copy the cloud name, API key and API secret.
+3. Put them in `.env.local` and in Vercel as `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, then redeploy.
+4. Re-run `node --env-file=.env.local scripts/setup-db.mjs` once (adds `products.image_public_id`).
+
+Photos are uploaded by the server with a signed request, so the secret never reaches the browser. They are stored as `grocery/product-<id>` and served through Cloudinary's CDN with automatic format and quality. Without the keys, uploads show a clear error and the shop keeps its tinted tiles.

@@ -55,11 +55,6 @@ CREATE INDEX IF NOT EXISTS orders_user_idx ON orders (user_id);
 
 ALTER TABLE products ADD COLUMN IF NOT EXISTS image_url TEXT;
 
--- Product photos uploaded by the admin. Stored in Postgres so there is no extra service to pay for.
--- products.image_url points at /api/products/<id>/image?v=<timestamp> while a photo exists.
-CREATE TABLE IF NOT EXISTS product_images (
-  product_id   INT PRIMARY KEY REFERENCES products(id) ON DELETE CASCADE,
-  content_type TEXT NOT NULL,
-  data         BYTEA NOT NULL,
-  updated_at   TIMESTAMPTZ NOT NULL DEFAULT now()
-);
+-- Product photos live in Cloudinary. products.image_url is the delivery URL,
+-- image_public_id lets the app replace or delete the file later.
+ALTER TABLE products ADD COLUMN IF NOT EXISTS image_public_id TEXT;
