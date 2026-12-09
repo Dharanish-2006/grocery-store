@@ -18,7 +18,7 @@ npm run dev
 
 ## Design
 
-The UI follows `PRODUCT.md` (audience, tone) and `DESIGN.md` (colour, type, motion tokens). Products show a tinted icon tile by default; paste a photo link when adding a product (admin, Inventory) to show a real photo. The admin dashboard is called Counter, refreshes every 8 seconds while the tab is visible, and can play a chime for new orders.
+The UI follows `PRODUCT.md` (audience, tone) and `DESIGN.md` (colour, type, motion tokens). Products show a tinted icon tile by default; admins upload real photos from the Inventory tab (click a product's thumbnail or "Add photo", or choose one in the New product form). There are no image links: photos are resized in the browser (max 900px, WebP), checked by file signature on the server, and stored in Neon in the `product_images` table. The admin dashboard is called Counter, refreshes every 8 seconds while the tab is visible, and can play a chime for new orders.
 
 ## Deploy (free)
 

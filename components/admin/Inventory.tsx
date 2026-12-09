@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useMemo, useState, type FormEvent } from "react";
-import { MagnifyingGlassIcon, MinusIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { CameraIcon, MagnifyingGlassIcon, MinusIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import { Bezel, Button, TextField } from "@/components/ui";
 import { ProductArt } from "@/components/store/ProductArt";
 import { euros, type Product } from "@/lib/format";
@@ -14,10 +14,12 @@ export function Inventory({
   products,
   onPatch,
   onCreate,
+  onPhoto,
 }: {
   products: Product[];
   onPatch: (id: number, body: Patch) => Promise<boolean>;
-  onCreate: (body: Patch) => Promise<boolean>;
+  onCreate: (body: Patch, photo: File | null) => Promise<boolean>;
+  onPhoto: (id: number, file: File | null) => Promise<boolean>;
 }) {
   const [query, setQuery] = useState("");
   const [lowOnly, setLowOnly] = useState(false);
@@ -72,8 +74,8 @@ export function Inventory({
       {adding && (
         <AddProduct
           categories={categories}
-          onCreate={async (body) => {
-            const ok = await onCreate(body);
+          onCreate={async (body, file) => {
+            const ok = await onCreate(body, file);
             if (ok) setAdding(false);
             return ok;
           }}
@@ -95,7 +97,7 @@ export function Inventory({
         ) : (
           <ul className="divide-y divide-line">
             {rows.map((p) => (
-              <Row key={p.id} p={p} onPatch={onPatch} />
+              <Row key={p.id} p={p} onPatch={onPatch} onPhoto={onPhoto} />
             ))}
           </ul>
         )}
@@ -104,7 +106,29 @@ export function Inventory({
   );
 }
 
-function Row({ p, onPatch }: { p: Product; onPatch: (id: number, body: Patch) => Promise<boolean> }) {
+function Row({
+  p,
+  onPatch,
+  onPhoto,
+}: {
+  p: Product;
+  onPatch: (id: number, body: Patch) => Promise<boolean>;
+  onPhoto: (id: number, file: File | null) => Promise<boolean>;
+}) {
+  const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  async function pick(file: File | undefined) {
+    if (!file) return;
+    setBusy(true);
+    await onPhoto(p.id, file);
+    setBusy(false);
+    if (input.current) input.current.value = "";
+  }
+  async function remove() {
+    setBusy(true);
+    await onPhoto(p.id, null);
+    setBusy(false);
+  }
   const low = p.stock <= p.low_stock_threshold;
   const stockColor = p.stock === 0 ? "text-bad" : low ? "text-warn" : "text-ink";
   const step = (stock_delta: number) => onPatch(p.id, { stock_delta });
@@ -114,11 +138,50 @@ function Row({ p, onPatch }: { p: Product; onPatch: (id: number, body: Patch) =>
   return (
     <li className={`grid gap-x-4 gap-y-4 px-5 py-4 sm:px-6 md:items-center ${GRID} ${p.active ? "" : "opacity-55"}`}>
       <div className="flex min-w-0 items-center gap-3">
-        <ProductArt name={p.name} category={p.category} imageUrl={p.image_url} className="size-11 shrink-0 rounded-xl" />
+        <button
+          type="button"
+          onClick={() => input.current?.click()}
+          disabled={busy}
+          aria-label={p.image_url ? `Change photo of ${p.name}` : `Add a photo of ${p.name}`}
+          className="group relative size-12 shrink-0 overflow-hidden rounded-xl ring-1 ring-line transition-opacity duration-150 disabled:opacity-50"
+        >
+          <ProductArt name={p.name} category={p.category} imageUrl={p.image_url} className="size-full" />
+          <span className="absolute inset-0 grid place-items-center bg-ink/55 text-paper opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+            <CameraIcon size={18} aria-hidden />
+          </span>
+        </button>
+        <input
+          ref={input}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden
+          onChange={(e) => pick(e.target.files?.[0])}
+        />
         <div className="min-w-0">
           <p className="truncate font-medium">{p.name}</p>
           <p className="truncate text-sm text-ink-faint">
             {p.category} · per {p.unit}
+          </p>
+          <p className="mt-0.5 text-sm text-ink-faint">
+            {busy ? (
+              "Saving photo"
+            ) : (
+              <>
+                <button type="button" onClick={() => input.current?.click()} className="underline-offset-4 hover:text-ink hover:underline">
+                  {p.image_url ? "Change photo" : "Add photo"}
+                </button>
+                {p.image_url && (
+                  <>
+                    <span aria-hidden> · </span>
+                    <button type="button" onClick={remove} className="underline-offset-4 hover:text-bad hover:underline">
+                      Remove
+                    </button>
+                  </>
+                )}
+              </>
+            )}
           </p>
         </div>
       </div>
@@ -265,9 +328,18 @@ function AddProduct({
   onCreate,
 }: {
   categories: string[];
-  onCreate: (body: Patch) => Promise<boolean>;
+  onCreate: (body: Patch, photo: File | null) => Promise<boolean>;
 }) {
-  const [f, setF] = useState({ name: "", category: "", price_euros: "", unit: "", stock: "0", image_url: "" });
+  const [f, setF] = useState({ name: "", category: "", price_euros: "", unit: "", stock: "0" });
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!file) return setPreview(null);
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
   const [busy, setBusy] = useState(false);
   const listId = useId();
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
@@ -275,11 +347,14 @@ function AddProduct({
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    await onCreate({
-      ...f,
-      price_euros: f.price_euros.replace(",", "."),
-      stock: Number(f.stock),
-    });
+    await onCreate(
+      {
+        ...f,
+        price_euros: f.price_euros.replace(",", "."),
+        stock: Number(f.stock),
+      },
+      file,
+    );
     setBusy(false);
   }
 
@@ -301,14 +376,47 @@ function AddProduct({
         <TextField label="Sold per" placeholder="kg, each, pack" value={f.unit} onChange={set("unit")} />
         <TextField label="Starting stock" type="number" min={0} value={f.stock} onChange={set("stock")} />
         <div className="sm:col-span-2 lg:col-span-4">
-          <TextField
-            label="Photo link (optional)"
-            type="url"
-            placeholder="https://"
-            hint="Without a photo the product shows a coloured tile with an icon."
-            value={f.image_url}
-            onChange={set("image_url")}
-          />
+          <span className="mb-1.5 block text-sm font-medium">Photo (optional)</span>
+          <div className="flex items-center gap-4">
+            <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-sunk text-ink-faint ring-1 ring-line">
+              {preview ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={preview} alt="Chosen photo" className="size-full object-cover" />
+              ) : (
+                <CameraIcon size={22} aria-hidden />
+              )}
+            </div>
+            <div className="min-w-0">
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="sr-only"
+                id={`${listId}-photo`}
+                onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+              />
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="button" variant="outline" size="sm" onClick={() => fileInput.current?.click()}>
+                  {file ? "Choose another" : "Choose photo"}
+                </Button>
+                {file && (
+                  <button
+                    type="button"
+                    className="text-sm text-ink-soft underline-offset-4 hover:text-bad hover:underline"
+                    onClick={() => {
+                      setFile(null);
+                      if (fileInput.current) fileInput.current.value = "";
+                    }}
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+              <p className="mt-1.5 text-sm text-ink-faint">
+                {file ? file.name : "JPG, PNG or WebP. It is resized automatically. Without one, the shop shows a tinted tile."}
+              </p>
+            </div>
+          </div>
         </div>
         <div className="flex items-end sm:col-span-2">
           <Button type="submit" variant="accent" loading={busy} className="w-full">

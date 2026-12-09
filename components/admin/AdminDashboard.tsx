@@ -13,6 +13,7 @@ import { LowStockBar, StatStrip, type Stats } from "./Stats";
 import { OrderQueue } from "./OrderQueue";
 import { Inventory } from "./Inventory";
 import type { Order, Product } from "@/lib/format";
+import { resizePhoto } from "@/lib/resize-image";
 
 const POLL_MS = 8000;
 type Data = { orders: Order[]; products: Product[]; stats: Stats };
@@ -131,6 +132,63 @@ export default function AdminDashboard() {
         await load();
         return false;
       }
+      await load();
+      return true;
+    } catch {
+      setToast({ message: "Could not reach the server. Check your connection.", tone: "bad" });
+      return false;
+    }
+  }
+
+  // Sets or removes a product photo. A chosen file is shrunk in the browser first.
+  async function photo(id: number, file: File | null): Promise<boolean> {
+    try {
+      let res: Response;
+      if (file) {
+        const blob = await resizePhoto(file);
+        res = await fetch(`/api/admin/products/${id}/image`, {
+          method: "POST",
+          headers: { "Content-Type": blob.type },
+          body: blob,
+        });
+      } else {
+        res = await fetch(`/api/admin/products/${id}/image`, { method: "DELETE" });
+      }
+      if (res.status === 401) {
+        setAuthed(false);
+        return false;
+      }
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        setToast({ message: j.error || "The photo could not be saved. Please try again.", tone: "bad" });
+        return false;
+      }
+      await load();
+      return true;
+    } catch (e) {
+      const message = e instanceof Error && e.message ? e.message : "Could not reach the server. Check your connection.";
+      setToast({ message, tone: "bad" });
+      return false;
+    }
+  }
+
+  async function create(body: Record<string, unknown>, file: File | null): Promise<boolean> {
+    try {
+      const res = await fetch("/api/admin/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (res.status === 401) {
+        setAuthed(false);
+        return false;
+      }
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setToast({ message: j.error || "That did not work. Please try again.", tone: "bad" });
+        return false;
+      }
+      if (file && typeof j.id === "number") await photo(j.id, file);
       await load();
       return true;
     } catch {
@@ -268,7 +326,8 @@ export default function AdminDashboard() {
               <Inventory
                 products={data.products}
                 onPatch={(id, body) => act(`/api/admin/products/${id}`, "PATCH", body)}
-                onCreate={(body) => act("/api/admin/products", "POST", body)}
+                onCreate={create}
+                onPhoto={photo}
               />
             )}
           </>
