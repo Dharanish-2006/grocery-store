@@ -9,7 +9,7 @@ export type Stats = { orders_today: string; revenue_today: string; new_orders: s
 export function StatStrip({ stats, lowCount }: { stats: Stats; lowCount: number }) {
   const waiting = Number(stats.new_orders);
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] bg-line ring-1 ring-line lg:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line lg:grid-cols-4">
       <Stat label="Orders today" value={stats.orders_today} hint="Since midnight, not counting cancelled" />
       <Stat label="Revenue today" value={euros(Number(stats.revenue_today))} hint="Since midnight, not counting cancelled" />
       <Stat
@@ -64,7 +64,7 @@ export function LowStockBar({
   return (
     <section
       aria-label="Low stock"
-      className="rounded-[2rem] bg-warn-wash p-5 ring-1 ring-warn/15 sm:p-6"
+      className="rounded-2xl bg-warn-wash p-5 ring-1 ring-warn/15 sm:p-6"
     >
       <h2 className="flex items-center gap-2.5 font-medium text-warn">
         <WarningIcon size={20} weight="duotone" aria-hidden />
@@ -74,7 +74,7 @@ export function LowStockBar({
         {items.map((p) => (
           <li
             key={p.id}
-            className="flex items-center gap-3 rounded-full bg-raised py-1.5 pl-4 pr-1.5 text-sm shadow-lift"
+            className="flex items-center gap-3 rounded-xl bg-raised py-1.5 pl-4 pr-1.5 text-sm shadow-card ring-1 ring-line"
           >
             <span className="font-medium">{p.name}</span>
             <span className={`font-mono tabular-nums ${p.stock === 0 ? "text-bad" : "text-warn"}`}>
@@ -84,7 +84,7 @@ export function LowStockBar({
               type="button"
               onClick={() => onRestock(p)}
               aria-label={`Add 10 to ${p.name}`}
-              className="inline-flex h-8 items-center gap-1 rounded-full bg-ink px-3 text-xs font-medium text-paper transition-[transform,background-color] duration-500 ease-expo hover:bg-ink/85 active:scale-95"
+              className="inline-flex h-8 items-center gap-1 rounded-md bg-ink px-3 text-xs font-medium text-paper transition-[transform,background-color] duration-150 ease-expo hover:bg-ink/85 active:scale-95"
             >
               <PlusIcon size={12} weight="bold" aria-hidden />
               10

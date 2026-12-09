@@ -41,7 +41,7 @@ export function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`group inline-flex shrink-0 items-center justify-center gap-3 rounded-full font-medium transition-[transform,background-color,box-shadow,opacity] duration-500 ease-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ${VARIANTS[variant]} ${box} ${className}`}
+      className={`group inline-flex shrink-0 items-center justify-center gap-3 rounded-[10px] font-medium transition-[transform,background-color,box-shadow,opacity] duration-150 ease-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ${VARIANTS[variant]} ${box} ${className}`}
       {...rest}
     >
       <span>{children}</span>
@@ -49,7 +49,7 @@ export function Button({
         <CircleNotchIcon className="animate-spin" size={18} aria-hidden />
       ) : icon ? (
         <span
-          className={`grid place-items-center rounded-full bg-current/15 transition-transform duration-500 ease-expo group-hover:translate-x-0.5 group-hover:-translate-y-px ${island}`}
+          className={`grid place-items-center rounded-md bg-current/15 transition-transform duration-150 ease-expo group-hover:translate-x-0.5 group-hover:-translate-y-px ${island}`}
         >
           {icon}
         </span>
@@ -69,7 +69,7 @@ export function IconButton({
       type="button"
       aria-label={label}
       title={label}
-      className={`grid size-10 shrink-0 place-items-center rounded-full text-ink-soft ring-1 ring-inset ring-line-strong transition-[transform,background-color,color] duration-500 ease-expo hover:bg-sunk hover:text-ink active:scale-90 ${className}`}
+      className={`grid size-10 shrink-0 place-items-center rounded-[10px] text-ink-soft ring-1 ring-inset ring-line-strong transition-[transform,background-color,color] duration-150 ease-expo hover:bg-sunk hover:text-ink active:scale-90 ${className}`}
       {...rest}
     >
       {children}
@@ -93,14 +93,14 @@ export function Stepper({
   size?: "sm" | "md";
 }) {
   const dark = tone === "dark";
-  const btn = `grid place-items-center rounded-full transition-[transform,background-color,opacity] duration-300 ease-expo active:scale-85 disabled:pointer-events-none disabled:opacity-35 ${
+  const btn = `grid place-items-center rounded-lg transition-[transform,background-color,opacity] duration-150 ease-expo active:scale-85 disabled:pointer-events-none disabled:opacity-35 ${
     size === "md" ? "size-10" : "size-9"
   } ${dark ? "hover:bg-paper/15" : "hover:bg-sunk"}`;
   return (
     <div
       role="group"
       aria-label={`Quantity of ${name}`}
-      className={`inline-flex items-center rounded-full p-0.5 ${
+      className={`inline-flex items-center rounded-[10px] p-0.5 ${
         dark ? "bg-ink text-paper" : "bg-raised text-ink ring-1 ring-inset ring-line-strong"
       }`}
     >
@@ -124,7 +124,7 @@ export function Stepper({
 }
 
 export const INPUT =
-  "h-12 w-full rounded-xl bg-raised px-4 text-[15px] ring-1 ring-inset ring-line-strong transition-shadow duration-300 placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-accent aria-[invalid=true]:ring-bad";
+  "h-12 w-full rounded-[10px] bg-raised px-4 text-[15px] ring-1 ring-inset ring-line-strong transition-shadow duration-150 placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-accent aria-[invalid=true]:ring-bad";
 
 export function TextField({
   label,
@@ -195,7 +195,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="grid auto-cols-fr grid-flow-col gap-1 rounded-full bg-sunk p-1"
+      className="grid auto-cols-fr grid-flow-col gap-1 rounded-[10px] bg-sunk p-1"
     >
       {options.map((o) => {
         const active = o.value === value;
@@ -206,8 +206,8 @@ export function Segmented<T extends string>({
             role="radio"
             aria-checked={active}
             onClick={() => onChange(o.value)}
-            className={`flex h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,color,box-shadow] duration-500 ease-expo ${
-              active ? "bg-raised text-ink shadow-soft ring-1 ring-line" : "text-ink-soft hover:text-ink"
+            className={`flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-[background-color,color,box-shadow] duration-150 ease-expo ${
+              active ? "bg-raised text-ink shadow-card ring-1 ring-line" : "text-ink-soft hover:text-ink"
             }`}
           >
             {o.icon}
@@ -221,14 +221,14 @@ export function Segmented<T extends string>({
 
 export function InlineAlert({ children }: { children: ReactNode }) {
   return (
-    <p role="alert" className="flex items-start gap-2.5 rounded-xl bg-bad-wash px-4 py-3 text-sm text-bad">
+    <p role="alert" className="flex items-start gap-2.5 rounded-[10px] bg-bad-wash px-4 py-3 text-sm text-bad">
       <WarningCircleIcon size={18} weight="duotone" className="mt-px shrink-0" aria-hidden />
       <span>{children}</span>
     </p>
   );
 }
 
-// Double-bezel: an outer shell holding an inner core with a concentric radius.
+// One raised surface with a hairline. No nested shell.
 export function Bezel({
   children,
   className = "",
@@ -240,12 +240,9 @@ export function Bezel({
   innerClassName?: string;
   size?: "md" | "lg";
 }) {
-  const outer = size === "lg" ? "rounded-[2rem] p-1.5" : "rounded-[1.5rem] p-1";
-  const inner = size === "lg" ? "rounded-[calc(2rem-0.375rem)]" : "rounded-[calc(1.5rem-0.25rem)]";
+  const radius = size === "lg" ? "rounded-2xl" : "rounded-xl";
   return (
-    <div className={`bg-sunk ring-1 ring-line ${outer} ${className}`}>
-      <div className={`bg-raised shadow-lift ${inner} ${innerClassName}`}>{children}</div>
-    </div>
+    <div className={`bg-raised shadow-card ring-1 ring-line ${radius} ${className} ${innerClassName}`}>{children}</div>
   );
 }
 
@@ -266,7 +263,7 @@ export function Toast({
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
       <div
         role="status"
-        className={`pointer-events-auto flex max-w-md animate-drop-in items-center gap-3 rounded-full py-2 pl-5 pr-2 text-sm shadow-soft ${
+        className={`pointer-events-auto flex max-w-md animate-drop-in items-center gap-3 rounded-xl py-2 pl-5 pr-2 text-sm shadow-soft ${
           tone === "bad" ? "bg-bad text-on-accent" : "bg-ink text-paper"
         }`}
       >
@@ -275,7 +272,7 @@ export function Toast({
           type="button"
           aria-label="Dismiss"
           onClick={onDismiss}
-          className="grid size-8 shrink-0 place-items-center rounded-full transition-colors hover:bg-paper/15"
+          className="grid size-8 shrink-0 place-items-center rounded-lg transition-colors hover:bg-paper/15"
         >
           <XIcon size={14} />
         </button>

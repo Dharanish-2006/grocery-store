@@ -178,7 +178,7 @@ export function AuthView({
           <>
             <a
               href="/api/auth/google"
-              className="flex h-12 items-center justify-center gap-3 rounded-full text-[15px] font-medium ring-1 ring-inset ring-line-strong transition-[background-color,transform] duration-500 ease-expo hover:bg-sunk active:scale-[0.98]"
+              className="flex h-12 items-center justify-center gap-3 rounded-[10px] text-[15px] font-medium ring-1 ring-inset ring-line-strong transition-[background-color,transform] duration-150 ease-expo hover:bg-sunk active:scale-[0.98]"
             >
               <GoogleLogoIcon size={20} weight="bold" aria-hidden />
               Continue with Google

@@ -29,11 +29,11 @@ export function ProductArt({
           alt=""
           loading="lazy"
           onError={() => setBroken(true)}
-          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-expo group-hover:scale-105"
+          className="absolute inset-0 size-full object-cover"
         />
       ) : (
         <div className="absolute inset-0 grid place-items-center">
-          <div className="grid aspect-square w-3/5 place-items-center rounded-full bg-raised/50 transition-transform duration-700 ease-expo group-hover:scale-105">
+          <div className="grid aspect-square w-3/5 place-items-center rounded-full bg-raised/50">
             <Icon weight="duotone" aria-hidden className="size-1/2" />
           </div>
         </div>

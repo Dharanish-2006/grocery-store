@@ -64,7 +64,7 @@ export function Drawer({
       <div
         aria-hidden
         onClick={onClose}
-        className={`absolute inset-0 bg-ink/35 transition-opacity duration-500 ease-expo ${
+        className={`absolute inset-0 bg-ink/35 transition-opacity duration-150 ease-expo ${
           shown ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -74,7 +74,7 @@ export function Drawer({
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={`absolute inset-y-0 right-0 flex h-[100dvh] w-full flex-col bg-paper shadow-soft outline-none transition-transform duration-700 ease-expo sm:w-[30rem] sm:rounded-l-[2rem] ${
+        className={`absolute inset-y-0 right-0 flex h-[100dvh] w-full flex-col bg-paper shadow-soft outline-none transition-transform duration-[400ms] ease-expo sm:w-[30rem] sm:rounded-l-[2rem] ${
           shown ? "translate-x-0" : "translate-x-full"
         }`}
       >

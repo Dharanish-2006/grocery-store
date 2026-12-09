@@ -28,8 +28,9 @@
 
   --shadow-lift: inset 0 1px 0 0 oklch(1 0 0 / 0.7), 0 18px 40px -22px oklch(0.3 0.03 60 / 0.28);
   --shadow-soft: 0 24px 48px -28px oklch(0.3 0.03 60 / 0.22);
+  --shadow-card: 0 1px 2px oklch(0.3 0.03 60 / 0.06);
 
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-pop: pop 0.5s var(--ease-expo);
   --animate-drop-in: drop-in 0.6s var(--ease-expo);
@@ -68,11 +69,11 @@ body {
 /* Scroll reveal: toggled by IntersectionObserver via data-in. */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(10px);
   transition:
-    opacity 0.8s var(--ease-expo),
-    transform 0.8s var(--ease-expo);
-  transition-delay: calc(var(--i, 0) * 55ms);
+    opacity 0.45s var(--ease-expo),
+    transform 0.45s var(--ease-expo);
+  transition-delay: calc(min(var(--i, 0), 6) * 45ms);
 }
 .reveal[data-in="true"] {
   opacity: 1;
@@ -129,4 +130,14 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Produce crate figure: drawn on the page's own colours, with the accent as its one highlight. */
+.crate-figure {
+  --hl-plate: var(--color-paper);
+  --hl-hi: var(--color-accent);
+  --hl-edge: var(--color-ink-soft);
+  --hl-mid: oklch(0.8 0.012 80);
+  --hl-lo: oklch(0.88 0.01 85);
+  cursor: pointer;
 }

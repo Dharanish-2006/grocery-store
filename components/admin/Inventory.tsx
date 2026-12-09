@@ -46,14 +46,14 @@ export function Inventory({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search products"
-            className="h-11 w-full rounded-full bg-raised pl-11 pr-4 text-[15px] ring-1 ring-inset ring-line-strong transition-shadow duration-300 placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-accent"
+            className="h-11 w-full rounded-[10px] bg-raised pl-11 pr-4 text-[15px] ring-1 ring-inset ring-line-strong transition-shadow duration-150 placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-accent"
           />
         </label>
         <button
           type="button"
           aria-pressed={lowOnly}
           onClick={() => setLowOnly(!lowOnly)}
-          className={`h-11 rounded-full px-5 text-sm font-medium ring-1 ring-inset transition-[background-color,color,transform] duration-500 ease-expo active:scale-95 ${
+          className={`h-11 rounded-[10px] px-5 text-sm font-medium ring-1 ring-inset transition-[background-color,color,transform] duration-150 ease-expo active:scale-95 ${
             lowOnly ? "bg-ink text-paper ring-ink" : "text-ink-soft ring-line-strong hover:bg-sunk hover:text-ink"
           }`}
         >
@@ -62,7 +62,7 @@ export function Inventory({
         <Button
           variant={adding ? "outline" : "dark"}
           className="sm:ml-auto"
-          icon={<PlusIcon size={16} weight="bold" aria-hidden className={`transition-transform duration-500 ease-expo ${adding ? "rotate-45" : ""}`} />}
+          icon={<PlusIcon size={16} weight="bold" aria-hidden className={`transition-transform duration-150 ease-expo ${adding ? "rotate-45" : ""}`} />}
           onClick={() => setAdding(!adding)}
         >
           {adding ? "Close" : "New product"}
@@ -109,7 +109,7 @@ function Row({ p, onPatch }: { p: Product; onPatch: (id: number, body: Patch) =>
   const stockColor = p.stock === 0 ? "text-bad" : low ? "text-warn" : "text-ink";
   const step = (stock_delta: number) => onPatch(p.id, { stock_delta });
   const btn =
-    "grid size-9 place-items-center rounded-full ring-1 ring-inset ring-line-strong transition-[transform,background-color] duration-300 ease-expo hover:bg-sunk active:scale-90 disabled:pointer-events-none disabled:opacity-35";
+    "grid size-9 place-items-center rounded-full ring-1 ring-inset ring-line-strong transition-[transform,background-color] duration-150 ease-expo hover:bg-sunk active:scale-90 disabled:pointer-events-none disabled:opacity-35";
 
   return (
     <li className={`grid gap-x-4 gap-y-4 px-5 py-4 sm:px-6 md:items-center ${GRID} ${p.active ? "" : "opacity-55"}`}>
@@ -146,7 +146,7 @@ function Row({ p, onPatch }: { p: Product; onPatch: (id: number, body: Patch) =>
           </button>
           <button
             type="button"
-            className="ml-1 h-9 rounded-full px-3 font-mono text-xs ring-1 ring-inset ring-line-strong transition-[transform,background-color] duration-300 ease-expo hover:bg-sunk active:scale-90"
+            className="ml-1 h-9 rounded-[10px] px-3 font-mono text-xs ring-1 ring-inset ring-line-strong transition-[transform,background-color] duration-150 ease-expo hover:bg-sunk active:scale-90"
             aria-label={`Add ten ${p.name}`}
             onClick={() => step(10)}
           >
@@ -189,10 +189,10 @@ function Switch({ on, label, onChange }: { on: boolean; label: string; onChange:
       aria-checked={on}
       aria-label={label}
       onClick={() => onChange(!on)}
-      className={`relative h-7 w-12 rounded-full transition-colors duration-500 ease-expo ${on ? "bg-ink" : "bg-line-strong"}`}
+      className={`relative h-7 w-12 rounded-full transition-colors duration-150 ease-expo ${on ? "bg-ink" : "bg-line-strong"}`}
     >
       <span
-        className={`absolute left-0.5 top-0.5 size-6 rounded-full bg-raised shadow-soft transition-transform duration-500 ease-expo ${
+        className={`absolute left-0.5 top-0.5 size-6 rounded-full bg-raised shadow-soft transition-transform duration-150 ease-expo ${
           on ? "translate-x-5" : ""
         }`}
       />
@@ -226,10 +226,10 @@ function InlineNumber({
           setText(String(value));
           setEditing(true);
         }}
-        className="group -mx-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 font-mono tabular-nums transition-colors duration-300 hover:bg-sunk"
+        className="group -mx-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 font-mono tabular-nums transition-colors duration-150 hover:bg-sunk"
       >
         {format(value)}
-        <PencilSimpleIcon size={13} className="text-ink-faint opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden />
+        <PencilSimpleIcon size={13} className="text-ink-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden />
       </button>
     );
   }

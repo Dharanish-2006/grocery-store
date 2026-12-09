@@ -17,9 +17,13 @@ Light only. Shopper scene: on the sofa in the evening, phone in hand, planning t
 - Body line length capped at 65ch. Scale steps of at least 1.25.
 
 ## Shape and depth
-- Double-bezel frames for major surfaces: outer shell with hairline ring, inner core with concentric radius.
-- Tinted diffusion shadows, no hard drop shadows. Pills for buttons and chips.
+- One raised surface with a hairline ring and a faint neutral shadow. No nested shells.
+- Radius by size: panels 16, cards and tiles 12, controls 10, tags 6. Circles only for dots, switches and empty-state art.
+- Prices are set in Geist Mono, like a shelf label.
+
+## Hero figure
+- A produce crate drawn as an isometric line figure (Hairline engine, `public/hairline/crate.js`). Hover lifts a loaf, tomato or apple and the neighbours lean away. The accent is its only highlight. Caption under it names the item.
 
 ## Motion
-- Expo ease-out `cubic-bezier(0.16, 1, 0.3, 1)`. Transform and opacity only.
-- Scroll reveals via IntersectionObserver, staggered by index. All motion off under reduced-motion.
+- Ease `cubic-bezier(0.22, 1, 0.36, 1)`. Hover and press 150ms, drawers 300 to 400ms, scroll reveals 450ms with a 45ms stagger capped at six.
+- No hover lift or scale on cards. Transform and opacity only. All motion off under reduced-motion.

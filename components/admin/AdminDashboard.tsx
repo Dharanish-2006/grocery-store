@@ -175,7 +175,7 @@ export default function AdminDashboard() {
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
           <h1 className="font-serif text-2xl tracking-tight">Counter</h1>
           <span
-            className={`flex items-center gap-2 rounded-full px-3 py-1 text-xs ${
+            className={`flex items-center gap-2 rounded-md px-3 py-1 text-xs ${
               offline ? "bg-bad-wash text-bad" : "bg-ok-wash text-ok"
             }`}
             role="status"
@@ -190,7 +190,7 @@ export default function AdminDashboard() {
             </IconButton>
             <a
               href="/"
-              className="hidden h-10 items-center gap-1.5 rounded-full px-4 text-sm text-ink-soft ring-1 ring-inset ring-line-strong transition-colors duration-300 hover:bg-sunk hover:text-ink sm:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-[10px] px-4 text-sm text-ink-soft ring-1 ring-inset ring-line-strong transition-colors duration-150 hover:bg-sunk hover:text-ink sm:inline-flex"
             >
               View shop
               <ArrowUpRightIcon size={14} aria-hidden />
@@ -220,9 +220,9 @@ export default function AdminDashboard() {
             </div>
           ) : (
             <div aria-busy="true" className="grid gap-6">
-              <div className="skeleton h-36 rounded-[2rem]" />
-              <div className="skeleton h-12 w-64 rounded-full" />
-              <div className="skeleton h-80 rounded-[2rem]" />
+              <div className="skeleton h-36 rounded-2xl" />
+              <div className="skeleton h-12 w-64 rounded-md" />
+              <div className="skeleton h-80 rounded-2xl" />
             </div>
           )
         ) : (
@@ -236,7 +236,7 @@ export default function AdminDashboard() {
               />
             )}
 
-            <div role="tablist" aria-label="Dashboard section" className="inline-flex w-fit rounded-full bg-sunk p-1 ring-1 ring-line">
+            <div role="tablist" aria-label="Dashboard section" className="inline-flex w-fit rounded-xl bg-sunk p-1 ring-1 ring-line">
               {([
                 ["orders", "Orders"],
                 ["inventory", "Inventory"],
@@ -246,13 +246,13 @@ export default function AdminDashboard() {
                   role="tab"
                   aria-selected={tab === id}
                   onClick={() => setTab(id)}
-                  className={`h-10 rounded-full px-5 text-sm font-medium transition-[background-color,color,box-shadow] duration-500 ease-expo ${
-                    tab === id ? "bg-raised text-ink shadow-lift" : "text-ink-soft hover:text-ink"
+                  className={`h-10 rounded-lg px-5 text-sm font-medium transition-[background-color,color,box-shadow] duration-150 ease-expo ${
+                    tab === id ? "bg-raised text-ink shadow-card" : "text-ink-soft hover:text-ink"
                   }`}
                 >
                   {label}
                   {id === "orders" && waiting > 0 && (
-                    <span className="ml-2 rounded-full bg-accent px-1.5 py-0.5 font-mono text-xs text-on-accent">{waiting}</span>
+                    <span className="ml-2 rounded-md bg-accent px-1.5 py-0.5 font-mono text-xs text-on-accent">{waiting}</span>
                   )}
                 </button>
               ))}

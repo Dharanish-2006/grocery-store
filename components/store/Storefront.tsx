@@ -154,14 +154,7 @@ export default function Storefront() {
       />
 
       <main>
-        <Hero
-          products={products}
-          loading={loading}
-          onPick={(c) => {
-            setCategory(c);
-            setQuery("");
-          }}
-        />
+        <Hero />
 
         <section id="aisles" className="mx-auto max-w-5xl px-4 pb-28 sm:px-6">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -187,7 +180,7 @@ export default function Storefront() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search the shelves"
-                className="h-12 w-full rounded-full bg-raised pl-11 pr-4 text-[15px] ring-1 ring-inset ring-line-strong transition-shadow duration-300 placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-accent"
+                className="h-12 w-full rounded-[10px] bg-raised pl-11 pr-4 text-[15px] ring-1 ring-inset ring-line-strong transition-shadow duration-150 placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </label>
           </div>
@@ -206,7 +199,7 @@ export default function Storefront() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setCategory(c)}
-                  className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-medium ring-1 ring-inset transition-[background-color,color,transform] duration-500 ease-expo active:scale-95 ${
+                  className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-[10px] px-5 text-sm font-medium ring-1 ring-inset transition-[background-color,color,transform] duration-150 ease-expo active:scale-95 ${
                     active
                       ? "bg-ink text-paper ring-ink"
                       : "bg-transparent text-ink-soft ring-line-strong hover:bg-sunk hover:text-ink"
@@ -376,7 +369,7 @@ function Empty({
   action: React.ReactNode;
 }) {
   return (
-    <div className="grid place-items-center rounded-[2rem] bg-sunk px-6 py-20 text-center ring-1 ring-line">
+    <div className="grid place-items-center rounded-2xl bg-sunk px-6 py-20 text-center ring-1 ring-line">
       <div>
         <div className="mx-auto grid size-16 place-items-center rounded-full bg-raised text-ink-soft shadow-lift">
           {icon}

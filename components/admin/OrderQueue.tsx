@@ -75,7 +75,7 @@ export function OrderQueue({
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(c.id)}
-              className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium ring-1 ring-inset transition-[background-color,color,transform] duration-500 ease-expo active:scale-95 ${
+              className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-[10px] px-4 text-sm font-medium ring-1 ring-inset transition-[background-color,color,transform] duration-150 ease-expo active:scale-95 ${
                 active
                   ? "bg-ink text-paper ring-ink"
                   : "text-ink-soft ring-line-strong hover:bg-sunk hover:text-ink"
@@ -91,7 +91,7 @@ export function OrderQueue({
       </div>
 
       {shown.length === 0 ? (
-        <div className="mt-5 grid place-items-center rounded-[2rem] bg-sunk px-6 py-20 text-center ring-1 ring-line">
+        <div className="mt-5 grid place-items-center rounded-2xl bg-sunk px-6 py-20 text-center ring-1 ring-line">
           <div>
             <div className="mx-auto grid size-16 place-items-center rounded-full bg-raised text-ink-soft shadow-lift">
               <TrayIcon size={30} weight="duotone" aria-hidden />
@@ -138,7 +138,7 @@ function OrderRow({
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <span className="font-mono text-sm font-medium">#{o.id}</span>
-          <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${PILL[o.status]}`}>{LABEL[o.status]}</span>
+          <span className={`rounded-md px-2.5 py-1 text-xs font-medium ${PILL[o.status]}`}>{LABEL[o.status]}</span>
           <time
             dateTime={o.created_at}
             title={new Date(o.created_at).toLocaleString("en-GB")}
@@ -212,7 +212,7 @@ function ConfirmCancel({ onConfirm }: { onConfirm: () => void }) {
     <button
       type="button"
       onClick={() => (armed ? onConfirm() : setArmed(true))}
-      className={`h-11 rounded-full px-5 text-sm font-medium transition-[background-color,color,transform] duration-500 ease-expo active:scale-95 ${
+      className={`h-11 rounded-[10px] px-5 text-sm font-medium transition-[background-color,color,transform] duration-150 ease-expo active:scale-95 ${
         armed ? "bg-bad text-on-accent" : "text-bad ring-1 ring-inset ring-bad/30 hover:bg-bad-wash"
       }`}
     >
