@@ -70,3 +70,9 @@ The UI follows `PRODUCT.md` (audience, tone) and `DESIGN.md` (colour, type, moti
 4. Re-run `node --env-file=.env.local scripts/setup-db.mjs` once (adds `products.image_public_id`).
 
 Photos are uploaded by the server with a signed request, so the secret never reaches the browser. They are stored as `grocery/product-<id>` and served through Cloudinary's CDN with automatic format and quality. Without the keys, uploads show a clear error and the shop keeps its tinted tiles.
+
+## Admin password
+
+- **Change it:** sign in to `/admin`, open the **Account** tab, enter the current password and a new one (10+ characters). The new password is stored as a salted scrypt hash in Neon and every other signed-in device is signed out. Needs the database setup script to have been re-run once (adds `admin_credentials`).
+- **Forgot it:** on your own computer run `node --env-file=.env.local scripts/reset-admin-password.mjs`. It clears the saved password so the `ADMIN_PASSWORD` environment value works again, and signs everyone out. Sign in, then pick a new one in Account.
+- There is no emailed reset link, because that needs a paid email service. Whoever controls the database and the environment variables controls the admin account.

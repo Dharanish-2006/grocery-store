@@ -12,12 +12,13 @@ import { Login } from "./Login";
 import { LowStockBar, StatStrip, type Stats } from "./Stats";
 import { OrderQueue } from "./OrderQueue";
 import { Inventory } from "./Inventory";
+import { Account } from "./Account";
 import type { Order, Product } from "@/lib/format";
 import { resizePhoto } from "@/lib/resize-image";
 
 const POLL_MS = 8000;
 type Data = { orders: Order[]; products: Product[]; stats: Stats };
-type Tab = "orders" | "inventory";
+type Tab = "orders" | "inventory" | "account";
 
 function beep() {
   try {
@@ -298,6 +299,7 @@ export default function AdminDashboard() {
               {([
                 ["orders", "Orders"],
                 ["inventory", "Inventory"],
+                ["account", "Account"],
               ] as const).map(([id, label]) => (
                 <button
                   key={id}
@@ -322,6 +324,8 @@ export default function AdminDashboard() {
                 now={now}
                 onStatus={(id, status) => void act(`/api/admin/orders/${id}`, "PATCH", { status })}
               />
+            ) : tab === "account" ? (
+              <Account onSaved={(message) => setToast({ message, tone: "neutral" })} />
             ) : (
               <Inventory
                 products={data.products}

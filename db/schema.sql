@@ -58,3 +58,11 @@ ALTER TABLE products ADD COLUMN IF NOT EXISTS image_url TEXT;
 -- Product photos live in Cloudinary. products.image_url is the delivery URL,
 -- image_public_id lets the app replace or delete the file later.
 ALTER TABLE products ADD COLUMN IF NOT EXISTS image_public_id TEXT;
+
+-- Admin password once it has been changed in the app (scrypt hash). One row only.
+-- No row means ADMIN_PASSWORD from the environment is the password.
+CREATE TABLE IF NOT EXISTS admin_credentials (
+  id            INT PRIMARY KEY CHECK (id = 1),
+  password_hash TEXT NOT NULL,
+  changed_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);

@@ -77,6 +77,14 @@ export function Login({ onDone }: { onDone: () => void }) {
               </Button>
             </form>
           </Bezel>
+          <details className="mt-5 text-sm text-ink-soft">
+            <summary className="cursor-pointer underline-offset-4 hover:text-ink hover:underline">Forgot the password?</summary>
+            <p className="mt-2 leading-relaxed">
+              The shop owner can reset it from the project folder with{" "}
+              <span className="font-mono">node --env-file=.env.local scripts/reset-admin-password.mjs</span>. After that,
+              the ADMIN_PASSWORD from the environment works again.
+            </p>
+          </details>
           <a
             href="/"
             className="mt-6 block text-center text-sm text-ink-soft underline-offset-4 hover:text-ink hover:underline md:hidden"
